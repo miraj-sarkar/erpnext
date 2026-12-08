@@ -20,6 +20,7 @@ from erpnext.setup.pharmacy_demo.common import (
 	allocation_journals,
 	read_data,
 )
+from erpnext.setup.pharmacy_demo.controls import setup_controls
 from erpnext.setup.pharmacy_demo.verify import verify_pharmacy_demo
 
 POSTABLE_LINES = 653
@@ -34,6 +35,7 @@ def setup_pharmacy_demo():
 	frappe.set_user("Administrator")
 	if _demo_is_complete():
 		print(f"Pharmacy demo already loaded: {COMPANY_NAME}")
+		setup_controls()
 		return
 	if frappe.db.exists("Company", {"abbr": COMPANY_ABBR, "name": ["!=", COMPANY_NAME]}):
 		frappe.throw(f"Abbreviation {COMPANY_ABBR} is already used. The pharmacy demo was not posted.")
@@ -59,6 +61,7 @@ def setup_pharmacy_demo():
 	_create_queries()
 	frappe.db.commit()
 	verify_pharmacy_demo()
+	setup_controls()
 	print(f"Pharmacy demo ready: {COMPANY_NAME}")
 
 
